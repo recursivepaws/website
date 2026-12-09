@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { tmpdir } from "node:os";
 import {
   NodeCompiler,
   type NodeError,
@@ -8,6 +9,8 @@ import type { Post } from "./sanity";
 
 // Fixed virtual root so uploaded files resolve the same everywhere
 const ROOT = "/typst";
+// Vercel's home dir is read-only; typst downloads @preview packages into $XDG_CACHE_HOME
+process.env.XDG_CACHE_HOME ??= tmpdir();
 const compiler = NodeCompiler.create({ workspace: ROOT });
 
 export class TypstError extends Error {}
